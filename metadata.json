@@ -1,0 +1,8 @@
+{
+  "name": "Remix  EduManage",
+  "description": "Sistem Informasi Manajemen Pendidikan Islam untuk pengelolaan siswa, guru, kurikulum, jadwal, sarana prasarana, keuangan, dan laporan sekolah.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

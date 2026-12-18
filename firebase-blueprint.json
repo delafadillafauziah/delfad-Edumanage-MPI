@@ -1,0 +1,979 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil akun pengguna terautentikasi dan peran RBAC (admin, guru, siswa).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "guru", "siswa"]
+        },
+        "statusAkun": {
+          "type": "string",
+          "enum": ["Aktif", "Nonaktif"]
+        },
+        "kelasSiswa": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "nisn": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "nip": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "telepon": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "alamat": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "kelasDiampu": {
+          "type": "array"
+        },
+        "mapelDiampu": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Siswa": {
+      "title": "Siswa",
+      "description": "Data peserta didik MA Al-Hikmah Terpadu.",
+      "type": "object",
+      "properties": {
+        "nisn": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "nama": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "jenisKelamin": {
+          "type": "string",
+          "enum": ["Laki-laki", "Perempuan"]
+        },
+        "kelas": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "program": {
+          "type": "string",
+          "enum": ["Reguler", "Tahfidz Al-Qur'an", "IPA Unggulan", "IPS Terpadu"]
+        },
+        "hafalanJuz": {
+          "type": "number"
+        },
+        "namaWali": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "teleponWali": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "alamat": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Aktif", "Cuti", "Lulus"]
+        },
+        "tanggalMasuk": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "nisn",
+        "nama",
+        "jenisKelamin",
+        "kelas",
+        "program",
+        "hafalanJuz",
+        "namaWali",
+        "status",
+        "tanggalMasuk",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Guru": {
+      "title": "Guru",
+      "description": "Data tenaga pendidik dan kependidikan.",
+      "type": "object",
+      "properties": {
+        "nip": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30
+        },
+        "nama": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "jenisKelamin": {
+          "type": "string",
+          "enum": ["Laki-laki", "Perempuan"]
+        },
+        "bidangStudi": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "jabatan": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "pendidikan": {
+          "type": "string",
+          "enum": ["S1", "S2", "S3"]
+        },
+        "statusKepegawaian": {
+          "type": "string",
+          "enum": ["GTY (Tetap Yayasan)", "PNS / ASN", "GTT (Honorer)"]
+        },
+        "telepon": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Aktif", "Cuti"]
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "nip",
+        "nama",
+        "jenisKelamin",
+        "bidangStudi",
+        "jabatan",
+        "pendidikan",
+        "statusKepegawaian",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Kelas": {
+      "title": "Kelas",
+      "description": "Data rombongan belajar dan wali kelas.",
+      "type": "object",
+      "properties": {
+        "kode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "nama": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "tingkat": {
+          "type": "string",
+          "enum": ["Kelas X", "Kelas XI", "Kelas XII"]
+        },
+        "program": {
+          "type": "string",
+          "enum": ["Reguler", "Tahfidz Al-Qur'an", "IPA Unggulan", "IPS Terpadu"]
+        },
+        "waliKelas": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "kapasitas": {
+          "type": "number"
+        },
+        "ruang": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Aktif", "Nonaktif"]
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "kode",
+        "nama",
+        "tingkat",
+        "program",
+        "waliKelas",
+        "kapasitas",
+        "ruang",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MataPelajaran": {
+      "title": "MataPelajaran",
+      "description": "Data mata pelajaran kurikulum MPI.",
+      "type": "object",
+      "properties": {
+        "kode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "nama": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "rumpun": {
+          "type": "string",
+          "enum": ["PAI & Bahasa Arab", "Program Khas MPI", "Ilmu Umum"]
+        },
+        "tingkat": {
+          "type": "string",
+          "enum": ["Semua Tingkat", "Kelas X", "Kelas XI", "Kelas XII"]
+        },
+        "jpPerMinggu": {
+          "type": "number"
+        },
+        "kkm": {
+          "type": "number"
+        },
+        "guruPengampu": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "kode",
+        "nama",
+        "rumpun",
+        "tingkat",
+        "jpPerMinggu",
+        "kkm",
+        "guruPengampu",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JadwalPelajaran": {
+      "title": "JadwalPelajaran",
+      "description": "Jadwal pelajaran mingguan per kelas.",
+      "type": "object",
+      "properties": {
+        "hari": {
+          "type": "string",
+          "enum": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"]
+        },
+        "jamWaktu": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "kelas": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "mataPelajaran": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "guru": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "ruang": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "hari",
+        "jamWaktu",
+        "kelas",
+        "mataPelajaran",
+        "guru",
+        "ruang",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SarprasItem": {
+      "title": "SarprasItem",
+      "description": "Data inventaris sarana dan prasarana sekolah.",
+      "type": "object",
+      "properties": {
+        "kodeAset": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "nama": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "kategori": {
+          "type": "string",
+          "enum": [
+            "Gedung & Ruang",
+            "Sarana Ibadah",
+            "Laboratorium & IT",
+            "Perpustakaan",
+            "Olahraga & Asrama"
+          ]
+        },
+        "lokasi": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "jumlah": {
+          "type": "number"
+        },
+        "satuan": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "kondisi": {
+          "type": "string",
+          "enum": ["Baik", "Perlu Perbaikan", "Rusak Berat"]
+        },
+        "tahunPerolehan": {
+          "type": "number"
+        },
+        "catatan": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "kodeAset",
+        "nama",
+        "kategori",
+        "lokasi",
+        "jumlah",
+        "satuan",
+        "kondisi",
+        "tahunPerolehan",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TransaksiKeuangan": {
+      "title": "TransaksiKeuangan",
+      "description": "Catatan pemasukan dan pengeluaran keuangan madrasah.",
+      "type": "object",
+      "properties": {
+        "kode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "tanggal": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "jenis": {
+          "type": "string",
+          "enum": ["Pemasukan", "Pengeluaran"]
+        },
+        "kategori": {
+          "type": "string",
+          "enum": [
+            "SPP Bulanan",
+            "Infaq & Wakaf",
+            "Dana BOS",
+            "Gaji & Tunjangan",
+            "Operasional & Listrik",
+            "Pemeliharaan Sarpras",
+            "Kegiatan Dakwah & Siswa"
+          ]
+        },
+        "uraian": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 250
+        },
+        "nominal": {
+          "type": "number"
+        },
+        "metode": {
+          "type": "string",
+          "enum": ["Transfer Bank", "Tunai", "Virtual Account"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Lunas", "Pending"]
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "kode",
+        "tanggal",
+        "jenis",
+        "kategori",
+        "uraian",
+        "nominal",
+        "metode",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LaporanEvaluasi": {
+      "title": "LaporanEvaluasi",
+      "description": "Catatan laporan evaluasi pendidikan dan supervisi MPI.",
+      "type": "object",
+      "properties": {
+        "judul": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "bidang": {
+          "type": "string",
+          "enum": [
+            "Kesiswaan & Tahfidz",
+            "Kurikulum & Pembelajaran",
+            "Sarana & Prasarana",
+            "Keuangan & Administrasi"
+          ]
+        },
+        "periode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 60
+        },
+        "ringkasan": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Terpublikasi", "Draf"]
+        },
+        "penulis": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "judul",
+        "bidang",
+        "periode",
+        "ringkasan",
+        "status",
+        "penulis",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MateriPembelajaran": {
+      "title": "MateriPembelajaran",
+      "description": "Materi pembelajaran yang diunggah guru untuk kelas tertentu.",
+      "type": "object",
+      "properties": {
+        "judul": {"type": "string", "minLength": 2, "maxLength": 140},
+        "deskripsi": {"type": "string", "minLength": 3, "maxLength": 1000},
+        "kelas": {"type": "string", "minLength": 1, "maxLength": 60},
+        "mataPelajaran": {"type": "string", "minLength": 2, "maxLength": 120},
+        "tanggalPublikasi": {"type": "string", "minLength": 8, "maxLength": 20},
+        "namaFile": {"type": "string", "maxLength": 180},
+        "tipeFile": {"type": "string", "maxLength": 120},
+        "fileData": {"type": "string", "maxLength": 750000},
+        "tautanUrl": {"type": "string", "maxLength": 500},
+        "guruUid": {"type": "string", "minLength": 1, "maxLength": 128},
+        "guruNama": {"type": "string", "minLength": 2, "maxLength": 120},
+        "isDemo": {"type": "boolean"},
+        "createdBy": {"type": "string", "minLength": 1, "maxLength": 128},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["judul", "deskripsi", "kelas", "mataPelajaran", "tanggalPublikasi", "guruUid", "guruNama", "createdBy", "createdAt", "updatedAt"]
+    },
+    "TugasItem": {
+      "title": "TugasItem",
+      "description": "Tugas pembelajaran dari guru beserta batas waktu pengumpulan.",
+      "type": "object",
+      "properties": {
+        "judul": {"type": "string", "minLength": 2, "maxLength": 140},
+        "deskripsi": {"type": "string", "minLength": 3, "maxLength": 1200},
+        "kelas": {"type": "string", "minLength": 1, "maxLength": 60},
+        "mataPelajaran": {"type": "string", "minLength": 2, "maxLength": 120},
+        "tanggalPemberian": {"type": "string", "minLength": 8, "maxLength": 20},
+        "batasPengumpulan": {"type": "string", "minLength": 8, "maxLength": 30},
+        "namaLampiran": {"type": "string", "maxLength": 180},
+        "tipeLampiran": {"type": "string", "maxLength": 120},
+        "lampiranData": {"type": "string", "maxLength": 750000},
+        "tautanLampiran": {"type": "string", "maxLength": 500},
+        "guruUid": {"type": "string", "minLength": 1, "maxLength": 128},
+        "guruNama": {"type": "string", "minLength": 2, "maxLength": 120},
+        "isDemo": {"type": "boolean"},
+        "createdBy": {"type": "string", "minLength": 1, "maxLength": 128},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["judul", "deskripsi", "kelas", "mataPelajaran", "tanggalPemberian", "batasPengumpulan", "guruUid", "guruNama", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PengumpulanTugas": {
+      "title": "PengumpulanTugas",
+      "description": "Jawaban tugas yang dikumpulkan oleh siswa.",
+      "type": "object",
+      "properties": {
+        "tugasId": {"type": "string", "minLength": 1, "maxLength": 128},
+        "tugasJudul": {"type": "string", "minLength": 2, "maxLength": 140},
+        "kelas": {"type": "string", "minLength": 1, "maxLength": 60},
+        "mataPelajaran": {"type": "string", "minLength": 2, "maxLength": 120},
+        "siswaUid": {"type": "string", "minLength": 1, "maxLength": 128},
+        "siswaNama": {"type": "string", "minLength": 1, "maxLength": 120},
+        "siswaNisn": {"type": "string", "maxLength": 20},
+        "catatan": {"type": "string", "maxLength": 600},
+        "namaFile": {"type": "string", "maxLength": 180},
+        "tipeFile": {"type": "string", "maxLength": 120},
+        "fileData": {"type": "string", "maxLength": 750000},
+        "tautanUrl": {"type": "string", "maxLength": 500},
+        "waktuPengumpulan": {"type": "string", "minLength": 8, "maxLength": 40},
+        "status": {"type": "string", "enum": ["Sudah Dikumpulkan", "Terlambat", "Sudah Dinilai"]},
+        "isDemo": {"type": "boolean"},
+        "createdBy": {"type": "string", "minLength": 1, "maxLength": 128},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["tugasId", "tugasJudul", "kelas", "mataPelajaran", "siswaUid", "siswaNama", "waktuPengumpulan", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PenilaianTugas": {
+      "title": "PenilaianTugas",
+      "description": "Nilai dan komentar umpan balik guru terhadap tugas siswa.",
+      "type": "object",
+      "properties": {
+        "tugasId": {"type": "string", "minLength": 1, "maxLength": 128},
+        "tugasJudul": {"type": "string", "minLength": 2, "maxLength": 140},
+        "pengumpulanId": {"type": "string", "maxLength": 128},
+        "kelas": {"type": "string", "minLength": 1, "maxLength": 60},
+        "mataPelajaran": {"type": "string", "minLength": 2, "maxLength": 120},
+        "siswaUid": {"type": "string", "minLength": 1, "maxLength": 128},
+        "siswaNama": {"type": "string", "minLength": 1, "maxLength": 120},
+        "siswaNisn": {"type": "string", "maxLength": 20},
+        "nilai": {"type": "number"},
+        "komentar": {"type": "string", "maxLength": 600},
+        "guruUid": {"type": "string", "minLength": 1, "maxLength": 128},
+        "guruNama": {"type": "string", "minLength": 2, "maxLength": 120},
+        "tanggalNilai": {"type": "string", "minLength": 8, "maxLength": 40},
+        "isDemo": {"type": "boolean"},
+        "createdBy": {"type": "string", "minLength": 1, "maxLength": 128},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["tugasId", "tugasJudul", "kelas", "mataPelajaran", "siswaUid", "siswaNama", "nilai", "komentar", "guruUid", "guruNama", "tanggalNilai", "createdBy", "createdAt", "updatedAt"]
+    },
+    "KehadiranSiswa": {
+      "title": "KehadiranSiswa",
+      "description": "Catatan presensi harian atau sesi siswa per kelas.",
+      "type": "object",
+      "properties": {
+        "tanggal": {"type": "string", "minLength": 8, "maxLength": 20},
+        "kelas": {"type": "string", "minLength": 1, "maxLength": 60},
+        "mataPelajaran": {"type": "string", "minLength": 2, "maxLength": 120},
+        "siswaId": {"type": "string", "minLength": 1, "maxLength": 128},
+        "siswaUid": {"type": "string", "maxLength": 128},
+        "siswaNama": {"type": "string", "minLength": 1, "maxLength": 120},
+        "siswaNisn": {"type": "string", "maxLength": 20},
+        "status": {"type": "string", "enum": ["Hadir", "Izin", "Sakit", "Alpa"]},
+        "keterangan": {"type": "string", "maxLength": 250},
+        "guruUid": {"type": "string", "minLength": 1, "maxLength": 128},
+        "guruNama": {"type": "string", "minLength": 2, "maxLength": 120},
+        "isDemo": {"type": "boolean"},
+        "createdBy": {"type": "string", "minLength": 1, "maxLength": 128},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["tanggal", "kelas", "mataPelajaran", "siswaId", "siswaNama", "status", "guruUid", "guruNama", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PengumumanItem": {
+      "title": "PengumumanItem",
+      "description": "Pengumuman sekolah atau kelas dari Admin dan Guru.",
+      "type": "object",
+      "properties": {
+        "judul": {"type": "string", "minLength": 3, "maxLength": 140},
+        "isi": {"type": "string", "minLength": 5, "maxLength": 1200},
+        "tanggal": {"type": "string", "minLength": 8, "maxLength": 20},
+        "targetKelas": {"type": "string", "minLength": 1, "maxLength": 60},
+        "targetPeran": {"type": "string", "enum": ["Semua", "Siswa", "Guru"]},
+        "pembuatNama": {"type": "string", "minLength": 2, "maxLength": 120},
+        "pembuatPeran": {"type": "string", "enum": ["admin", "guru"]},
+        "isDemo": {"type": "boolean"},
+        "createdBy": {"type": "string", "minLength": 1, "maxLength": 128},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["judul", "isi", "tanggal", "targetKelas", "targetPeran", "pembuatNama", "pembuatPeran", "createdBy", "createdAt", "updatedAt"]
+    },
+    "NotifikasiItem": {
+      "title": "NotifikasiItem",
+      "description": "Notifikasi pembelajaran, tugas, pengumpulan, nilai, dan pengumuman.",
+      "type": "object",
+      "properties": {
+        "audienceKey": {"type": "string", "minLength": 3, "maxLength": 140},
+        "kategori": {"type": "string", "enum": ["Tugas Baru", "Pengumpulan Tugas", "Penilaian", "Pengumuman", "Pembelajaran"]},
+        "judul": {"type": "string", "minLength": 2, "maxLength": 140},
+        "pesan": {"type": "string", "minLength": 3, "maxLength": 500},
+        "linkSection": {"type": "string", "minLength": 2, "maxLength": 40},
+        "refId": {"type": "string", "maxLength": 128},
+        "isRead": {"type": "boolean"},
+        "createdAtIso": {"type": "string", "minLength": 8, "maxLength": 40},
+        "isDemo": {"type": "boolean"},
+        "createdBy": {"type": "string", "minLength": 1, "maxLength": 128},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": ["audienceKey", "kategori", "judul", "pesan", "linkSection", "isRead", "createdAtIso", "createdBy", "createdAt", "updatedAt"]
+    },
+    "KegiatanHarian": {
+      "title": "KegiatanHarian",
+      "description": "Agenda dan kegiatan harian terstruktur pengguna (Daily Activity MPI).",
+      "type": "object",
+      "properties": {
+        "nama": {"type": "string", "minLength": 2, "maxLength": 140},
+        "deskripsi": {"type": "string", "maxLength": 800},
+        "tanggal": {"type": "string", "minLength": 8, "maxLength": 20},
+        "waktuMulai": {"type": "string", "minLength": 4, "maxLength": 10},
+        "waktuSelesai": {"type": "string", "maxLength": 10},
+        "kategori": {
+          "type": "string",
+          "enum": ["Pendidikan", "Ibadah", "Pekerjaan", "Pribadi", "Organisasi", "Lainnya"]
+        },
+        "prioritas": {
+          "type": "string",
+          "enum": ["Tinggi", "Sedang", "Rendah"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Belum dikerjakan", "Sedang dikerjakan", "Selesai"]
+        },
+        "pengingatAktif": {"type": "boolean"},
+        "pengingatMenit": {"type": "number"},
+        "pengingatDibaca": {"type": "boolean"},
+        "ownerUid": {"type": "string", "minLength": 1, "maxLength": 128},
+        "ownerNama": {"type": "string", "minLength": 1, "maxLength": 120},
+        "ownerRole": {"type": "string", "enum": ["admin", "guru", "siswa"]},
+        "isDemo": {"type": "boolean"},
+        "createdBy": {"type": "string", "minLength": 1, "maxLength": 128},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": [
+        "nama",
+        "tanggal",
+        "waktuMulai",
+        "kategori",
+        "prioritas",
+        "status",
+        "pengingatAktif",
+        "pengingatMenit",
+        "ownerUid",
+        "ownerNama",
+        "ownerRole",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EvaluasiHarian": {
+      "title": "EvaluasiHarian",
+      "description": "Catatan evaluasi dan muhasabah harian kegiatan pengguna.",
+      "type": "object",
+      "properties": {
+        "tanggal": {"type": "string", "minLength": 8, "maxLength": 20},
+        "kegiatanSelesai": {"type": "string", "maxLength": 1200},
+        "kegiatanBelumSelesai": {"type": "string", "maxLength": 1200},
+        "kendala": {"type": "string", "maxLength": 1000},
+        "perbaikan": {"type": "string", "maxLength": 1000},
+        "rencanaBerikutnya": {"type": "string", "maxLength": 1000},
+        "ownerUid": {"type": "string", "minLength": 1, "maxLength": 128},
+        "ownerNama": {"type": "string", "minLength": 1, "maxLength": 120},
+        "ownerRole": {"type": "string", "enum": ["admin", "guru", "siswa"]},
+        "isDemo": {"type": "boolean"},
+        "createdBy": {"type": "string", "minLength": 1, "maxLength": 128},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      },
+      "required": [
+        "tanggal",
+        "kegiatanSelesai",
+        "kegiatanBelumSelesai",
+        "kendala",
+        "perbaikan",
+        "rencanaBerikutnya",
+        "ownerUid",
+        "ownerNama",
+        "ownerRole",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {"$ref": "#/entities/UserProfile"},
+      "description": "Profil pengguna dan peran akses (admin, guru, siswa)."
+    },
+    "/siswa/{siswaId}": {
+      "schema": {"$ref": "#/entities/Siswa"},
+      "description": "Koleksi data induk peserta didik."
+    },
+    "/guru/{guruId}": {
+      "schema": {"$ref": "#/entities/Guru"},
+      "description": "Koleksi data tenaga pendidik dan kependidikan."
+    },
+    "/kelas/{kelasId}": {
+      "schema": {"$ref": "#/entities/Kelas"},
+      "description": "Koleksi rombongan belajar / kelas."
+    },
+    "/mataPelajaran/{mapelId}": {
+      "schema": {"$ref": "#/entities/MataPelajaran"},
+      "description": "Koleksi struktur mata pelajaran kurikulum."
+    },
+    "/jadwal/{jadwalId}": {
+      "schema": {"$ref": "#/entities/JadwalPelajaran"},
+      "description": "Koleksi jadwal pelajaran mingguan."
+    },
+    "/sarpras/{sarprasId}": {
+      "schema": {"$ref": "#/entities/SarprasItem"},
+      "description": "Koleksi inventaris sarana dan prasarana."
+    },
+    "/keuangan/{transaksiId}": {
+      "schema": {"$ref": "#/entities/TransaksiKeuangan"},
+      "description": "Koleksi transaksi keuangan sekolah."
+    },
+    "/laporan/{laporanId}": {
+      "schema": {"$ref": "#/entities/LaporanEvaluasi"},
+      "description": "Koleksi catatan laporan evaluasi pendidikan."
+    },
+    "/materiPembelajaran/{materiId}": {
+      "schema": {"$ref": "#/entities/MateriPembelajaran"},
+      "description": "Koleksi materi pembelajaran yang diunggah guru."
+    },
+    "/tugas/{tugasId}": {
+      "schema": {"$ref": "#/entities/TugasItem"},
+      "description": "Koleksi tugas pembelajaran yang diberikan guru."
+    },
+    "/pengumpulanTugas/{pengumpulanId}": {
+      "schema": {"$ref": "#/entities/PengumpulanTugas"},
+      "description": "Koleksi jawaban tugas yang dikumpulkan siswa."
+    },
+    "/penilaian/{penilaianId}": {
+      "schema": {"$ref": "#/entities/PenilaianTugas"},
+      "description": "Koleksi penilaian dan komentar guru."
+    },
+    "/kehadiran/{kehadiranId}": {
+      "schema": {"$ref": "#/entities/KehadiranSiswa"},
+      "description": "Koleksi catatan kehadiran siswa."
+    },
+    "/pengumuman/{pengumumanId}": {
+      "schema": {"$ref": "#/entities/PengumumanItem"},
+      "description": "Koleksi pengumuman sekolah dan kelas."
+    },
+    "/notifikasi/{notifId}": {
+      "schema": {"$ref": "#/entities/NotifikasiItem"},
+      "description": "Koleksi notifikasi pembelajaran dan aktivitas."
+    },
+    "/kegiatanHarian/{kegiatanId}": {
+      "schema": {"$ref": "#/entities/KegiatanHarian"},
+      "description": "Koleksi kegiatan harian dan pengingat pengguna."
+    },
+    "/evaluasiHarian/{evaluasiId}": {
+      "schema": {"$ref": "#/entities/EvaluasiHarian"},
+      "description": "Koleksi evaluasi dan muhasabah harian pengguna."
+    }
+  }
+}
